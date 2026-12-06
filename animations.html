@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Airplane Goodbye</title>
+
+    <style>
+        body{background-image:url('sky.gif');
+background-repeat:no-repeat;
+background-attachment:fixed;
+background-size:100%100%;}
+        .airplane {
+            width: 2000px;
+            position: absolute;
+            top: 2000px;
+            left: 20;
+            animation: fly 5s linear forwards;
+        }
+
+        .girl {
+            width: 800px;
+            position: absolute;
+            bottom: 0px;
+            right: 300px;
+        }
+
+        @keyframes fly {
+            from {
+                left: 0;
+                top: 100px;
+            }
+
+            to {
+                left: 80%;
+                top: 0;
+                transform: scale(0.2);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Goodbye!</h2>
+
+  
+
+    <img src="airplane.gif" class="airplane">
+
+    <img src="boy.gif" class="girl">
+
+    <h3>She watched the airplane fly away.</h3>
+
+</body>
+</html>
