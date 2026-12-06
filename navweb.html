@@ -1,0 +1,922 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SDIHS | Learning Portal</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ===== GENERAL SETTINGS ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #FFF0F6;
+    color: #593C50;
+}
+
+/* ===== HEADER ===== */
+
+header {
+    background: linear-gradient(120deg, #F65CC5, #F9A8D4);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    box-shadow: 0 3px 10px rgba(150, 70, 120, 0.15);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* ===== TOP NAVIGATION ===== */
+
+ul.navbar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #F9C9E5;
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(120, 60, 100, 0.08);
+}
+
+ul.navbar li {
+    position: relative;
+}
+
+ul.navbar li a,
+.dropbtn {
+    display: block;
+    color: #663C57;
+    text-align: center;
+    padding: 14px 20px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+ul.navbar li a:hover,
+.dropdown:hover .dropbtn {
+    background-color: #EC70BB;
+    color: white;
+}
+
+/* ===== DROPDOWN MENU ===== */
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #FFF0F6;
+    min-width: 180px;
+    box-shadow: 0 5px 15px rgba(100, 50, 90, 0.15);
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.dropdown-content a {
+    color: #663C57;
+    padding: 13px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.dropdown-content a:hover {
+    background-color: #F9C9E5;
+    color: #B83C87;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+/* ===== MAIN CONTAINER ===== */
+
+.container {
+    display: flex;
+    min-height: 450px;
+    align-items: stretch;
+}
+
+/* ===== SIDEBAR ===== */
+
+nav.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background-color: #E9D5F2;
+    padding: 20px 15px;
+    box-shadow: 2px 0 8px rgba(100, 50, 90, 0.08);
+}
+
+.sidebar-title {
+    font-size: 11px;
+    font-weight: bold;
+    color: #946A91;
+    letter-spacing: 1.5px;
+    margin: 5px 10px 18px;
+}
+
+nav.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav.sidebar li {
+    margin-bottom: 10px;
+}
+
+nav.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #593C60;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 13px 12px;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+nav.sidebar a:hover {
+    background-color: #F8C4E2;
+    color: #A83D80;
+    padding-left: 19px;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+#content {
+    flex: 1;
+    padding: 25px;
+    min-width: 0;
+    background-color: #FFF0F6;
+}
+
+#content h2 {
+    color: #A83D80;
+    margin-top: 0;
+    font-size: 24px;
+}
+
+#content h3 {
+    color: #B34D91;
+}
+
+#content p {
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* ===== WELCOME SECTION ===== */
+
+.welcome-banner {
+    background: linear-gradient(120deg, #F9C9E5, #FCE4F1);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 10px rgba(150, 70, 120, 0.08);
+}
+
+.welcome-banner h2 {
+    margin-bottom: 8px;
+}
+
+.welcome-banner p {
+    color: #80566F;
+    margin-bottom: 0;
+}
+
+/* ===== CONTENT CARDS ===== */
+
+.content-card {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(150, 80, 120, 0.09);
+    border: 1px solid #FBE0EF;
+    transition: 0.3s;
+}
+
+.content-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(150, 80, 120, 0.14);
+}
+
+.content-card h3 {
+    margin-top: 0;
+}
+
+/* ===== LEARNING CARDS ===== */
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.learning-card {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    border: 1px solid #FBE0EF;
+    box-shadow: 0 3px 10px rgba(150, 80, 120, 0.08);
+    transition: 0.3s;
+}
+
+.learning-card:hover {
+    transform: translateY(-4px);
+    background-color: #FFF8FC;
+}
+
+.learning-card .icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.learning-card h3 {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.learning-card p {
+    color: #896B7F;
+    font-size: 12px !important;
+    margin-bottom: 0;
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+    background-color: #ED72B9;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #D94C9E;
+    transform: translateY(-2px);
+}
+
+/* ===== LINKS ===== */
+
+#content a {
+    color: #D94C9E;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#content a:hover {
+    text-decoration: underline;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    background-color: #F65CC5;
+    color: white;
+    text-align: center;
+    padding: 13px;
+    border-top: 3px solid #F9A8D4;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 12px;
+}
+
+/* ===== MOBILE RESPONSIVENESS ===== */
+
+@media screen and (max-width: 600px) {
+
+    header {
+        padding: 17px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    header p {
+        font-size: 10px;
+    }
+
+    ul.navbar {
+        flex-wrap: wrap;
+    }
+
+    ul.navbar li a,
+    .dropbtn {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    .dropdown-content {
+        min-width: 150px;
+    }
+
+    .container {
+        flex-direction: row;
+        min-height: 320px;
+    }
+
+    nav.sidebar {
+        width: 135px;
+        padding: 12px 8px;
+    }
+
+    .sidebar-title {
+        font-size: 9px;
+        margin: 5px;
+    }
+
+    nav.sidebar li {
+        margin-bottom: 12px;
+    }
+
+    nav.sidebar a {
+        font-size: 11px;
+        padding: 11px 7px;
+    }
+
+    nav.sidebar a:hover {
+        padding-left: 10px;
+    }
+
+    #content {
+        padding: 15px;
+    }
+
+    #content h2 {
+        font-size: 19px;
+    }
+
+    #content p {
+        font-size: 12px;
+    }
+
+    .welcome-banner {
+        padding: 17px;
+    }
+
+    .content-card {
+        padding: 14px;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .learning-card {
+        padding: 14px;
+    }
+
+    footer {
+        padding: 12px 5px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+
+<header>
+    <h1>SDIHS</h1>
+    <p>LEARNING MANAGEMENT PORTAL</p>
+</header>
+
+
+<!-- ===== TOP NAVIGATION ===== -->
+
+<ul class="navbar">
+
+    <li>
+        <a href="#" onclick="loadContent('home'); return false;">Home</a>
+    </li>
+
+    <li class="dropdown">
+        <a href="javascript:void(0)" class="dropbtn">
+            Guide
+        </a>
+
+        <div class="dropdown-content">
+
+            <a href="wwa.html">Activity 1</a>
+
+            <a href="images.html">Activity 2</a>
+
+            <a href="picture.html">Activity 3</a>
+
+        </div>
+    </li>
+
+    <li>
+        <a href="#" onclick="loadContent('term2'); return false;">Content</a>
+    </li>
+
+    <li>
+        <a href="#" onclick="loadContent('term3'); return false;">Information</a>
+    </li>
+<li>
+        <a href="#" onclick="loadContent('term4'); return false;">Activities</a>
+    </li>
+<a href="#" onclick="loadContent('term5'); return false;">Assessment</a>
+    </li>
+<li>
+        <a href="#" onclick="loadContent('term6'); return false;">Enrichment Activities</a>
+    </li>
+    <li>
+        <a href="#" onclick="loadContent('about'); return false;">About</a>
+    </li>
+
+</ul>
+
+
+<!-- ===== SIDEBAR AND MAIN CONTENT ===== -->
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <nav class="sidebar">
+
+        <p class="sidebar-title">LEARNING MENU</p>
+
+        <ul>
+
+            <li>
+                <a onclick="loadContent('mission')">
+                    Perform Standard
+                </a>
+            </li>
+
+            <li>
+                <a onclick="loadContent('info1')">
+                    Content
+                </a>
+            </li>
+
+            <li>
+                <a onclick="loadContent('info2')">
+                    Learning Competencies
+                </a>
+            </li>
+
+            <li>
+                <a onclick="loadContent('info3')">
+                    Reference
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main id="content">
+
+        <div class="welcome-banner">
+
+            <h2>Welcome, Grade 9 Students! </h2>
+
+            <p>
+                Welcome to the SDIHS Learning Portal.
+                Explore your lessons, activities, and learning
+                materials in one place.
+            </p>
+
+        </div>
+
+
+        <h2>Explore Your Learning Materials</h2>
+
+        <p>
+            Choose a section below to begin your learning journey.
+        </p>
+
+
+        <div class="learning-grid">
+
+            <div class="learning-card">
+
+                <div class="icon">learn</div>
+
+                <h3>Learning Content</h3>
+
+                <p>
+                    Explore the lessons and educational materials.
+                </p>
+
+            </div>
+
+
+            <div class="learning-card">
+
+                <div class="icon">book</div>
+
+                <h3>Activities</h3>
+
+                <p>
+                    Access your activities and learning tasks.
+                </p>
+
+            </div>
+
+
+            <div class="learning-card">
+
+                <div class="icon">Target</div>
+
+                <h3>Competencies</h3>
+
+                <p>
+                    Discover the learning objectives and competencies.
+                </p>
+
+            </div>
+
+
+            <div class="learning-card">
+
+                <div class="icon">Note</div>
+
+                <h3>References</h3>
+
+                <p>
+                    Find the references and resources for your lessons.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ===== FOOTER ===== -->
+
+<footer>
+
+    <p>
+        &copy; Batang Santo Ilokas na mabait, matalino, at aktibo
+    </p>
+
+</footer>
+
+
+
+<!-- ===== JAVASCRIPT ===== -->
+
+<script>
+
+function loadContent(section) {
+
+    const content = document.getElementById('content');
+
+
+    if (section === 'home') {
+
+        content.innerHTML = `
+
+            <div class="welcome-banner">
+
+                <h2>Welcome, Grade 9 Students! </h2>
+
+                <p>
+                    Welcome to the SDIHS Learning Portal.
+                    Explore your lessons, activities, and learning
+                    materials in one place.
+                </p>
+
+            </div>
+
+            <h2>Explore Your Learning Materials</h2>
+
+            <p>
+                Choose a section below to begin your learning journey.
+            </p>
+
+            <div class="learning-grid">
+
+                <div class="learning-card">
+                    <div class="icon">Notebooks</div>
+                    <h3>Learning Content</h3>
+                    <p>Explore your lessons and educational materials.</p>
+                </div>
+
+                <div class="learning-card">
+                    <div class="icon">Paper</div>
+                    <h3>Activities</h3>
+                    <p>Access your activities and learning tasks.</p>
+                </div>
+
+                <div class="learning-card">
+                    <div class="icon">Target</div>
+                    <h3>Competencies</h3>
+                    <p>Discover your learning objectives.</p>
+                </div>
+
+                <div class="learning-card">
+                    <div class="icon">Book</div>
+                    <h3>References</h3>
+                    <p>Find references and learning resources.</p>
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    else if (section === 'mission') {
+
+        content.innerHTML = `
+
+            <div class="content-card">
+
+                <h2>Mission</h2>
+
+                <p>
+                    TO PROTECT AND PROMOTE THE RIGHT OF EVERY FILIPINO
+                    TO QUALITY, EQUITABLE, CULTURE-BASED AND COMPLETE
+                    BASIC EDUCATION WHERE:
+                </p>
+
+                <p>
+                    • Students learn in a child-friendly, gender-sensitive,
+                    safe, and motivating environment.
+                </p>
+
+                <p>
+                    • Teachers facilitate learning and constantly
+                    nurture every learner.
+                </p>
+
+                <p>
+                    • Administrators and staff, as stewards of the
+                    institution, ensure an enabling and supportive
+                    environment for effective learning to happen.
+                </p>
+
+                <p>
+                    • Family, community, and other stakeholders are
+                    actively engaged and share responsibility to
+                    developing life-long learners.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    else if (section === 'info1') {
+
+        content.innerHTML = `
+
+            <div class="content-card">
+
+                <h2>Vision</h2>
+
+                <p>
+                    We dream of Filipinos who passionately love their
+                    country and whose competencies and values enable
+                    them to realize their full potential and contribute
+                    meaningfully to building the nation.
+                </p>
+
+                <p>
+                    We are learner-centered public institution that
+                    is itself constantly learning and building its
+                    capacity to pursue its mission.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    else if (section === 'info2') {
+
+        content.innerHTML = `
+
+            <div class="content-card">
+
+                <h2>Core Values</h2>
+
+                <p> Maka-Diyos</p>
+
+                <p> Maka-tao</p>
+
+                <p> Makakalikasan</p>
+
+                <p> Makabansa</p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    else if (section === 'info3') {
+
+        content.innerHTML = `
+
+            <div class="content-card">
+
+                <h2>Philosophy</h2>
+
+                <p>
+                    The philosophies shape the principles that guide
+                    teaching and learning in the Philippines'
+                    education system.
+                </p>
+
+                <p> Perennialism</p>
+
+                <p> Progressivism</p>
+
+                <p> Reconstructionism</p>
+
+                <p> Existentialism</p>
+
+                <p> Pragmatism</p>
+
+                <p> Rationalism</p>
+
+                <p> Utilitarianism</p>
+
+                <p> Empiricism</p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    else if (section === 'activity1') {
+
+        content.innerHTML = `
+
+            <div class="content-card">
+
+                <h2>Activity 1</h2>
+
+                <p>Term 1 - Activity 1</p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    else if (section === 'activity2') {
+
+        content.innerHTML = `
+
+            <div class="content-card">
+
+                <h2>Activity 2</h2>
+
+                <p>Term 1 - Activity 2</p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    else if (section === 'activity3') {
+
+        content.innerHTML = `
+
+            <div class="content-card">
+
+                <h2>Activity 3</h2>
+
+                <p>Term 1 - Activity 3</p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    else if (section === 'term2') {
+
+        content.innerHTML = `
+
+            <div class="content-card">
+
+                <h2>Term 2</h2>
+
+                <p>
+                    HTML stands for HyperText Markup Language.
+                    It is the standard coding language used to
+                    create and structure content on the World Wide Web.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    else if (section === 'term3') {
+
+        content.innerHTML = `
+
+            <div class="content-card">
+
+                <h2>Term 3</h2>
+
+                <p>Coming soon...</p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    else if (section === 'about') {
+
+        content.innerHTML = `
+
+            <div class="content-card">
+
+                <h2>About</h2>
+
+                <p>
+                    Welcome to the SDIHS Learning Portal.
+                </p>
+
+                <p>
+                    Created by:
+                    <a href="https://www.facebook.com/share/1BpqMzftRu/"
+                    target="_blank">
+                        Nollie Pantig
+                    </a>
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
